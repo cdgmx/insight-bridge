@@ -142,7 +142,7 @@ export class MCPTestClient {
         tools: {},
       },
       clientInfo: {
-        name: 'kusto-mcp-test-client',
+        name: 'insightbridge-test-client',
         version: '1.0.0',
       },
     });

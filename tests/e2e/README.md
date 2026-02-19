@@ -1,6 +1,6 @@
-# Kusto MCP Server - End-to-End Tests
+# InsightBridge - End-to-End Tests
 
-This directory contains comprehensive End-to-End (E2E) tests for the Kusto MCP Server that test against a real Azure Data Explorer cluster.
+This directory contains comprehensive End-to-End (E2E) tests for InsightBridge that test against a real Azure Data Explorer cluster.
 
 ## Overview
 
@@ -274,7 +274,7 @@ DEBUG_SERVER=1 npm run test:e2e
 ```bash
 $ npm run test:e2e
 
-> kusto-mcp@1.1.1 test:e2e
+> insightbridge@2.0.0 test:e2e
 > npm run build && jest tests/e2e --testTimeout=120000
 
 PASS tests/e2e/suites/connection.test.ts
