@@ -6,7 +6,7 @@ import {
 
 export function renderPrompt(
   prompt: PromptDefinition,
-  args: Record<string, any> = {},
+  args: Record<string, string> = {},
 ): GetPromptResult {
   if (prompt.arguments) {
     for (const arg of prompt.arguments) {

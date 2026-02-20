@@ -6,8 +6,6 @@ import {
   GetPromptRequestSchema,
   ListToolsRequestSchema,
   McpError,
-  ListPromptsResult,
-  GetPromptResult,
 } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { formatInsightBridgeError, isInsightBridgeError } from '../core/errors.js';
@@ -16,7 +14,7 @@ import { AdxProvider } from '../providers/adx/provider.js';
 import { PromptManager } from '../prompts/index.js';
 import { InsightBridgeConfig, validateConfig } from '../config/config.js';
 import { limitResponseSize } from '../core/result-limiter.js';
-import { formatQueryResult, QueryResult as MarkdownQueryResult } from '../output/markdown.js';
+import { QueryResult as MarkdownQueryResult } from '../output/markdown.js';
 import { ConnectionHandle } from '../providers/types.js';
 
 const InitializeConnectionSchema = z.object({

@@ -1,4 +1,4 @@
-import type { InsightProvider, ConnectionHandle } from '../providers/types.js';
+import type { InsightProvider } from '../providers/types.js';
 
 export class ProviderRegistry {
   private providers = new Map<string, InsightProvider>();

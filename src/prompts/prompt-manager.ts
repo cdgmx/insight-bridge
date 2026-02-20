@@ -13,7 +13,8 @@ export class PromptManager {
     this.prompts = getAllPrompts();
   }
 
-  listPrompts(cursor?: string): ListPromptsResult {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  listPrompts(_cursor?: string): ListPromptsResult {
     const promptList = this.prompts.map(prompt => ({
       name: prompt.name,
       title: prompt.title,
@@ -31,7 +32,7 @@ export class PromptManager {
     };
   }
 
-  getPrompt(name: string, args: Record<string, any> = {}): GetPromptResult {
+  getPrompt(name: string, args: Record<string, string> = {}): GetPromptResult {
     const prompt = getPromptByName(name);
     if (!prompt) {
       throw new Error(`Prompt not found: ${name}`);
