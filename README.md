@@ -160,6 +160,157 @@ You should see your AI successfully connect and list your database tables.
 
 - Restart your AI assistant after adding the configuration
 - Check that the JSON configuration is valid (use a JSON validator)
+## How It Works
+
+### Architecture Overview
+
+```mermaid
+graph TB
+    subgraph "AI Tools"
+        A1[Claude Code]
+        A2[Cline]
+        A3[Cursor]
+        A4[Claude Desktop]
+        A5[Any MCP Client]
+    end
+
+    subgraph "MCP Protocol"
+        MCP[Stdio Transport]
+    end
+
+    subgraph "InsightBridge Server"
+        Server[MCP Server]
+        Tools[Tool Handlers]
+        Registry[Provider Registry]
+        Limiter[Result Limiter]
+        Prompts[Prompt Manager]
+    end
+
+    subgraph "Data Providers"
+        ADX[Azure Data Explorer]
+        Future[More Providers...]
+    end
+
+    subgraph "Your Data"
+        DB[(ADX Cluster)]
+    end
+
+    A1 & A2 & A3 & A4 & A5 --> MCP
+    MCP --> Server
+    Server --> Tools
+    Tools --> Registry
+    Tools --> Limiter
+    Tools --> Prompts
+    Registry --> ADX
+    ADX --> Future
+    ADX --> DB
+```
+
+### Request Flow
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant AI as AI Assistant
+    participant MCP as InsightBridge MCP Server
+    participant Provider as Data Provider
+    participant DB as Database
+
+    User->>AI: Ask natural question
+    AI->>MCP: Call tool (e.g., run-query)
+    MCP->>Provider: Execute query
+    Provider->>DB: Send KQL query
+    DB-->>Provider: Return raw results
+    Provider-->>MCP: QueryResult
+    MCP->>MCP: Limit response size
+    MCP-->>AI: Formatted results
+    AI-->>User: Natural language answer
+```
+
+### Tool Execution Pipeline
+
+```mermaid
+flowchart LR
+    subgraph "Input"
+        A[User Question]
+    end
+
+    subgraph "Processing"
+        B{Tool Selection}
+        C[Validate Input]
+        D[Check Connection]
+        E[Execute Operation]
+        F[Limit Results]
+        G[Format Output]
+    end
+
+    subgraph "Output"
+        H[Response to AI]
+    end
+
+    A --> B
+    B -->|connect| C
+    B -->|list-tables| D
+    B -->|describe-table| D
+    B -->|run-query| D
+    B -->|list-functions| D
+    B -->|describe-function| D
+
+    C --> E
+    D -->|Connected| E
+    D -->|Not Connected| X[Error: Connect first]
+
+    E --> F
+    F --> G
+    G --> H
+```
+
+### Provider Architecture
+
+```mermaid
+classDiagram
+    class InsightProvider {
+        <<interface>>
+        +connect(input) ConnectionHandle
+        +listTables(handle) TableInfo[]
+        +describeTable(handle) TableSchema
+        +runQuery(handle) QueryResult
+        +listFunctions(handle) FunctionInfo[]
+        +describeFunction(handle) FunctionDetails
+    }
+
+    class AdxProvider {
+        -clusterUrl: string
+        -database: string
+        +connect(input) ConnectionHandle
+        +listTables(handle) TableInfo[]
+        +describeTable(handle) TableSchema
+        +runQuery(handle) QueryResult
+        +listFunctions(handle) FunctionInfo[]
+        +describeFunction(handle) FunctionDetails
+    }
+
+    class ProviderRegistry {
+        -providers: Map
+        +register(provider)
+        +get(id) InsightProvider
+        +list() InsightProvider[]
+    }
+
+    class MCPTools {
+        +connect()
+        +listTables()
+        +describeTable()
+        +runQuery()
+        +listFunctions()
+        +describeFunction()
+    }
+
+    InsightProvider <|.. AdxProvider
+    ProviderRegistry --> InsightProvider : manages
+    MCPTools --> InsightProvider : calls
+```
+
 ## What's Under the Hood
 
 InsightBridge is a provider-based MCP analytics server. Azure Data Explorer (ADX) is the first supported provider, with more planned.
