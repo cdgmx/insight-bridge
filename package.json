@@ -40,7 +40,7 @@
     "@opentelemetry/resources": "^2.6.0",
     "@opentelemetry/sdk-trace-node": "^2.6.0",
     "@opentelemetry/semantic-conventions": "^1.40.0",
-    "axios": "^1.13.6",
+    "axios": "^1.18.0",
     "azure-kusto-data": "^7.0.4",
     "azure-kusto-ingest": "^7.0.4",
     "markdown-table": "^3.0.4",
