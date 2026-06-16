@@ -38,7 +38,7 @@
     "@opentelemetry/api": "^1.4.1",
     "@opentelemetry/exporter-trace-otlp-http": "^0.218.0",
     "@opentelemetry/resources": "^2.6.0",
-    "@opentelemetry/sdk-trace-node": "^2.6.0",
+    "@opentelemetry/sdk-trace-node": "^2.8.0",
     "@opentelemetry/semantic-conventions": "^1.40.0",
     "axios": "^1.13.6",
     "azure-kusto-data": "^7.0.4",
