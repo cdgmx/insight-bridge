@@ -33,7 +33,7 @@ jobs:
       - name: Run Claude Code
         id: claude
         continue-on-error: true
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@v1.0.183
         with:
           anthropic_api_key: ${{ secrets.CUSTOM_ANTHROPIC_API_KEY }}
           # This is an optional setting that allows Claude to read CI results on PRs
